@@ -39,7 +39,7 @@ jobs:
       - uses: geode-sdk/build-geode-mod-docker/merge@v1
         id: merge
         with:
-          upload: true
+          upload: false
 
       - name: "Upload artifact"
         uses: actions/upload-artifact@v4
@@ -61,7 +61,7 @@ jobs:
           prerelease: true
           allowUpdates: true
           artifactErrorsFailBuild: true
-          artifacts: "${{ steps.merge.outputs.build-output || 'build/*.geode' }}/*"
+          artifacts: "${{ steps.merge.outputs.build-output || 'build/*.geode' }}"
 
       - name: "Get mod properties"
         id: json_properties
@@ -74,6 +74,6 @@ jobs:
         with:
           generateReleaseNotes: true
           tag: "${{ steps.json_properties.outputs.version }}"
-          artifacts: "${{ steps.merge.outputs.build-output || 'build/*.geode' }}/*"
+          artifacts: "${{ steps.merge.outputs.build-output || 'build/*.geode' }}"
           artifactErrorsFailBuild: true
           allowUpdates: false
