@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/AchievementManager.hpp>
+#include <filesystem>
 #include <sstream>
 #include <string>
 
@@ -40,7 +41,7 @@ class $modify(MLE_AchievementManager, AchievementManager) {
             auto sortPath = CCFileUtils::get()->fullPathForFilename(
                 "achievements-sort.txt", 0
             );
-            auto list = file::readString(asp::fs::path(sortPath)).unwrapOr("");
+            auto list = file::readString(std::filesystem::path(sortPath)).unwrapOr("");
             m_allAchievementsSorted->removeAllObjects();
             for (auto identifier : string::split(list, "\n")) {
                 if (identifier.empty()) continue;
@@ -59,7 +60,7 @@ class $modify(MLE_AchievementManager, AchievementManager) {
             auto jsonPath = CCFileUtils::get()->fullPathForFilename(
                 "achievements.json", 0
             );
-            auto val = file::readJson(asp::fs::path(jsonPath)).unwrapOr(matjson::Value());
+            auto val = file::readJson(std::filesystem::path(jsonPath)).unwrapOr(matjson::Value());
 
             auto entry = matjson::Value();
             entry["title"] = title;
@@ -70,7 +71,7 @@ class $modify(MLE_AchievementManager, AchievementManager) {
 
             val[identifier] = entry;
 
-            file::writeToJson(asp::fs::path(jsonPath), val).err();
+            file::writeToJson(std::filesystem::path(jsonPath), val).err();
         } else {
             AchievementManager::addAchievement(
                 identifier, title,
@@ -94,7 +95,7 @@ class $modify(MLE_AchievementManager, AchievementManager) {
             auto jsonPath = CCFileUtils::get()->fullPathForFilename(
                 "achievements.json", 0
             );
-            auto val = file::readJson(asp::fs::path(jsonPath)).unwrapOr(matjson::Value());
+            auto val = file::readJson(std::filesystem::path(jsonPath)).unwrapOr(matjson::Value());
             for (auto& [identifier, entry] : val) {
                 AchievementManager::addAchievement(
                     identifier,
