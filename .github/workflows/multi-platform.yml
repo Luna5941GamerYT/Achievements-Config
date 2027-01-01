@@ -20,6 +20,9 @@ jobs:
           - target: ios
           - target: win
           - target: macm1
+            args: "-DCMAKE_OSX_ARCHITECTURES=arm64"
+          - target: macintel
+            args: "-DCMAKE_OSX_ARCHITECTURES=x86_64"
     name: Build ${{ matrix.config.target }}
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +32,8 @@ jobs:
           target: ${{ matrix.config.target }}
           sdk: given
           upload: true
-          use-lto: ${{ matrix.config.target != 'macm1' }}
+          use-lto: ${{ matrix.config.target != 'macm1' && matrix.config.target != 'macintel' }}
+          configure-args: ${{ matrix.config.args }}
 
   merge:
     name: Merge Universal Package
